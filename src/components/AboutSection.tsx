@@ -1,11 +1,9 @@
 import React from 'react'
 import { Music } from 'lucide-react'
 import { portfolioData } from '../data/portfolioData'
-import { useLastFm } from '../hooks/useLastFm'
 
 export const AboutSection: React.FC = () => {
-  const { about } = portfolioData
-  const { track } = useLastFm()
+  const { about, nowPlaying: track } = portfolioData
 
   return (
     <section id="about" className="screen-line-before screen-line-after border-x border-edge">
@@ -26,7 +24,7 @@ export const AboutSection: React.FC = () => {
           ))}
         </div>
 
-        {/* Spotify Track Card Widget (Live Last.fm Integration) */}
+        {/* Spotify Track Card Widget */}
         <div className="mx-auto w-full max-w-sm pt-2">
           <a
             href={track.songUrl}
@@ -37,11 +35,7 @@ export const AboutSection: React.FC = () => {
           >
             {/* Vinyl Record */}
             <div className="relative size-16 shrink-0" aria-hidden="true">
-              <div
-                className={`size-full relative transition-transform duration-500 ${
-                  track.isNowPlaying ? 'animate-spin-slow' : 'group-hover:rotate-45'
-                }`}
-              >
+              <div className="size-full relative transition-transform duration-500 group-hover:rotate-45">
                 {/* Vinyl Base */}
                 <div className="absolute inset-0 rounded-full bg-linear-to-br from-neutral-800 via-neutral-900 to-black shadow-lg"></div>
                 {/* Vinyl grooves */}
@@ -72,23 +66,9 @@ export const AboutSection: React.FC = () => {
             {/* Track Info */}
             <div className="flex min-w-0 flex-1 flex-col gap-0.5 leading-tight">
               <div className="flex items-center gap-1.5 text-xs">
-                <span
-                  className={`size-1.5 rounded-full transition-colors ${
-                    track.isNowPlaying
-                      ? 'bg-[#1DB954] animate-pulse shadow-[0_0_6px_#1DB954]'
-                      : 'bg-neutral-400 dark:bg-neutral-600'
-                  }`}
-                ></span>
-                <span
-                  className={`font-mono text-[11px] font-medium transition-colors ${
-                    track.isNowPlaying
-                      ? 'text-[#1DB954]'
-                      : 'text-neutral-500 dark:text-neutral-400'
-                  }`}
-                >
-                  {track.isNowPlaying
-                    ? 'Now Playing · Spotify'
-                    : `Last Played • ${track.playedAt || 'Recently'}`}
+                <span className="size-1.5 rounded-full bg-neutral-400 dark:bg-neutral-600"></span>
+                <span className="font-mono text-[11px] font-medium text-neutral-500 dark:text-neutral-400">
+                  On Repeat
                 </span>
               </div>
               <span className="truncate text-sm font-semibold text-foreground group-hover:text-[#1DB954] transition-colors flex items-center gap-1">
